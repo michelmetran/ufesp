@@ -6,4 +6,4 @@ Com objetivo de obter os dados, para cálculos de multas, optei por utilizar o [
 
 O repositório [sp_sefaz_ufesp](https://github.com/michelmetran/sp_sefaz_ufesp) objetivou disponibilizar os valores de UFESP de maneira facilitada, por meio de um servidor, com atualização periódica.
 
-![Photo by [**StellrWeb**](https://unsplash.com/photos/djb1whucfBY) on [Unsplash](https://unsplash.com)](/assets/stellrweb2.jpg)
+![Photo by [**StellrWeb**](https://unsplash.com/photos/djb1whucfBY) on [Unsplash](https://unsplash.com)](./assets/stellrweb2.jpg)

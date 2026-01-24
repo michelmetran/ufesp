@@ -12,7 +12,7 @@ O arquivo _.csv_ disponível no pacote foi atualizado em 2026. Fica disponível 
 
 Uma vez que o arquivo _.csv_ está disponível em um servidor, é possível utilizar a função **_=IMPORTDATA()_** do _Google Spreadsheets_ para acessa-lo diretamente na tabela, possibilitando cálculos etc.
 
-![Google Sheets](/assets/gsheets.png)
+![Google Sheets](../assets/gsheets.png)
 
 <br>
 
@@ -22,7 +22,7 @@ Uma vez que o arquivo _.csv_ está disponível em um servidor, é possível util
 
 No _Microsoft Excel_ é possível também manter o arquivo atualizado em uma aba, por meio dos passos abaixo:
 
-![Excel](/assets/excel.gif)
+![Excel](../assets/excel.gif)
 
 <br>
 

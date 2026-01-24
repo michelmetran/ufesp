@@ -2,6 +2,7 @@
 
 [![Repo](https://img.shields.io/badge/GitHub-repo-blue?logo=github&logoColor=f5f5f5)](https://github.com/gaemapiracicaba/sp_sefaz_ufesp)
 [![PyPI - Version](https://img.shields.io/pypi/v/ufesp?logo=pypi&label=PyPI&color=blue)](https://pypi.org/project/ufesp/)
+[![Read the Docs](https://img.shields.io/readthedocs/sp_sefaz_ufesp?logo=ReadTheDocs&label=Read%20The%20Docs)](https://sp_sefaz_ufesp.readthedocs.io/)
 [![TestPyPI - Version](https://img.shields.io/pypi/v/ufesp?server=test&label=TestPyPI&color=orange)](https://test.pypi.org/project/ufesp/)<br>
 [![Publish Python to PyPI](https://github.com/gaemapiracicaba/sp_sefaz_ufesp/actions/workflows/publish-to-pypi-uv.yml/badge.svg)](https://github.com/gaemapiracicaba/sp_sefaz_ufesp/actions/workflows/publish-to-pypi-uv.yml)
 
