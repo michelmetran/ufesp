@@ -1,6 +1,10 @@
+# Lixo
+_lixo/
+
 # IDEs
 .vscode/
 .idea/
+.vs/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

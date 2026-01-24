@@ -4,11 +4,13 @@ nov.22
 """
 
 from datetime import datetime
-from pathlib import Path
+
 import pandas as pd
 
+from .paths import data_path
 
-def update_table():
+
+def update_table() -> pd.DataFrame:
     """
     Atualiza a tabela de valores da UFESP fazendo scraping do site oficial da SEFAZ-SP.
 
@@ -29,20 +31,18 @@ def update_table():
         >>> df = update_table()
         >>> print(df.tail())
     """
-    # Paths
-    project_path = Path(__file__).parents[1].resolve()
-    data_path = project_path / 'ufesp' / 'data'
-    data_path.mkdir(exist_ok=True)
 
     # URL do site oficial da SEFAZ-SP
     URL = 'https://legislacao.fazenda.sp.gov.br/Paginas/ValoresDaUFESP.aspx'
 
     try:
         # Extrai tabelas HTML da página
-        dfs = pd.read_html(URL)
+        dfs = pd.read_html(io=URL)
 
         if len(dfs) < 4:
-            raise ValueError(f'Esperado pelo menos 4 tabelas no HTML, encontrado {len(dfs)}')
+            raise ValueError(
+                f'Esperado pelo menos 4 tabelas no HTML, encontrado {len(dfs)}'
+            )
 
         # Seleciona a quarta tabela (índice 3) que contém os dados da UFESP
         df = dfs[3]
@@ -60,30 +60,56 @@ def update_table():
         df['PERÍODO'] = df['PERÍODO'].replace('\xa0', ' ', regex=True)
 
         # Separa data de início e fim
-        df[['data_inicio', 'data_fim']] = df['PERÍODO'].str.split('A', n=1, expand=True)
+        df[['data_inicio', 'data_fim']] = df['PERÍODO'].str.split(
+            pat='A',
+            n=1,
+            expand=True,
+        )
 
+        # Ajusta Data do Início
         df['data_inicio'] = df.loc[:, 'data_inicio'].str.strip()
         df['data_inicio'] = pd.to_datetime(df['data_inicio'], format='%d/%m/%Y')
 
+        # Ajusta Data do Fim
         df['data_fim'] = df.loc[:, 'data_fim'].str.strip()
         df['data_fim'] = pd.to_datetime(df['data_fim'], format='%d/%m/%Y')
 
         # Cria coluna ano_mes
-        df.loc[:, 'ano_mes'] = pd.to_datetime(df['data_inicio']).dt.to_period('M')
+        df.loc[:, 'ano_mes'] = pd.to_datetime(df['data_inicio']).dt.to_period(
+            'M'
+        )
 
         # Processa coluna base legal
         df['BASE LEGAL'] = df['BASE LEGAL'].replace('\u200b', '', regex=True)
+        df['BASE LEGAL'] = df['BASE LEGAL'].replace('\xa0', ' ', regex=True)
+        df['BASE LEGAL'] = df['BASE LEGAL'].replace(
+            '88/ 25', '88/25', regex=True
+        )
         df['base_legal'] = df.loc[:, 'BASE LEGAL'].str.strip()
 
         # Renomeia coluna de valor
-        df.rename({'VALOR EM R$': 'valor'}, axis=1, inplace=True)
+        df = df.rename(
+            {'VALOR EM R$': 'valor'},
+            axis=1,
+            inplace=False,
+        )
 
         # Seleciona apenas as colunas necessárias
-        df = df[['data_inicio', 'data_fim', 'ano_mes', 'valor', 'base_legal']].copy()
+        df = df[
+            [
+                'data_inicio',
+                'data_fim',
+                'ano_mes',
+                'valor',
+                'base_legal',
+            ]
+        ].copy()
 
         # Valida que o DataFrame não está vazio
         if df.empty:
-            raise ValueError('DataFrame resultante está vazio após processamento')
+            raise ValueError(
+                'DataFrame resultante está vazio após processamento'
+            )
 
         # Salva o arquivo CSV (substitui completamente o arquivo existente)
         df.to_csv(
@@ -98,36 +124,59 @@ def update_table():
         raise Exception(f'Erro ao atualizar tabela UFESP: {str(e)}') from e
 
 
-def get_table():
+def get_table() -> pd.DataFrame:
     """
-    _summary_
+    Carrega a tabela completa de valores históricos da UFESP do arquivo CSV local.
 
-    :return: _description_
-    :rtype: _type_
+    Esta função lê o arquivo CSV armazenado localmente contendo todos os valores históricos
+    da UFESP, realizando o parse automático das colunas de data para datetime.
+
+    :return: DataFrame contendo os valores históricos da UFESP com as colunas:
+             'data_inicio', 'data_fim', 'ano_mes', 'valor' e 'base_legal'
+    :rtype: pandas.DataFrame
+
+    Example::
+        >>> df = get_table()
+        >>> print(df.head())
+        >>> print(df.info())
     """
-    # Paths
-    project_path = Path(__file__).parents[1].resolve()
-    data_path = project_path / 'ufesp' / 'data'
-    data_path.mkdir(exist_ok=True)
 
-    # ddd
-    df = pd.read_csv(
+    return pd.read_csv(
         data_path / 'ufesp.csv',
         parse_dates=['data_inicio', 'data_fim'],
         decimal=',',
     )
-    df.loc[:, 'ano_mes'] = pd.to_datetime(df['data_inicio']).dt.to_period('M')
-    return df
 
 
-def get_ufesp_from_date(date):
+def get_ufesp_from_date(date: datetime | str):
     """
-    _summary_
+    Obtém o valor da UFESP para uma determinada data.
 
-    :param date: _description_
-    :type date: _type_
-    :return: _description_
-    :rtype: _type_
+    Busca na tabela de valores da UFESP o registro que corresponde à data especificada.
+    Se a data não estiver nos dados carregados, a função automaticamente atualiza a tabela
+    consultando o site oficial da SEFAZ-SP.
+
+    :param date: Data para a qual se deseja obter o valor da UFESP
+    :type date: datetime.datetime or str
+    :return: Dicionário contendo os dados da UFESP para a data especificada, com as chaves:
+             'data_inicio', 'data_fim', 'ano_mes', 'valor' e 'base_legal'
+    :rtype: dict
+    :raises ValueError: Se a data não for encontrada nos dados disponíveis, mesmo após atualização
+
+    .. note::
+       A data deve estar dentro de um período válido (entre data_inicio e data_fim) de um
+       registro da tabela UFESP.
+
+    Example::
+        >>> # Com string no formato YYYY-MM-DD
+        >>> dados = get_ufesp_from_date('2021-11-15')
+        >>> print(dados['valor'])
+
+        >>> # Com objeto datetime
+        >>> from datetime import datetime
+        >>> data = datetime(2021, 11, 15)
+        >>> dados = get_ufesp_from_date(data)
+        >>> print(dados['base_legal'])
     """
     # Get Dataframe
     df = get_table()
@@ -141,22 +190,46 @@ def get_ufesp_from_date(date):
     max_date = df['data_fim'].max()
 
     if date < min_date or date > max_date:
+        # Update
         update_table()
-        df = get_table()  # Recarrega após atualização
+
+        # Recarrega após atualização
+        df = get_table()
 
     # Json
     mask = (df['data_inicio'] <= date) & (df['data_fim'] >= date)
-    return df.loc[mask].to_dict('records')[0]
+    results = df.loc[mask].to_dict('records')
+
+    if not results:
+        raise ValueError(
+            f'Data {date.date()} não encontrada nos dados disponíveis. '
+            f'Intervalo disponível: {df["data_inicio"].min().date()} a {df["data_fim"].max().date()}'
+        )
+
+    return results[0]
 
 
 def get_ufesp_from_year(year):
     """
-    _summary_
+    Obtém o valor da UFESP para um determinado ano.
 
-    :param year: _description_
-    :type year: _type_
-    :return: _description_
-    :rtype: _type_
+    Busca na tabela de valores da UFESP o registro que corresponde ao ano especificado.
+    Se o ano não estiver nos dados carregados, a função automaticamente atualiza a tabela
+    consultando o site oficial da SEFAZ-SP.
+
+    :param year: Ano para o qual se deseja obter o valor da UFESP
+    :type year: int or str
+    :return: Dicionário contendo os dados da UFESP para o ano especificado, com as chaves:
+             'data_inicio', 'data_fim', 'ano_mes', 'valor' e 'base_legal'
+    :rtype: dict
+    :raises ValueError: Se o ano não for encontrado nos dados disponíveis, mesmo após atualização
+
+    Example::
+        >>> dados_2021 = get_ufesp_from_year(2021)
+        >>> print(dados_2021['valor'])
+
+        >>> # Também aceita string
+        >>> dados_2022 = get_ufesp_from_year('2022')
     """
     # Adjust Year
     year = int(year)
@@ -173,29 +246,24 @@ def get_ufesp_from_year(year):
     max_year = df['data_fim_year'].max()
 
     if year < min_year or year > max_year:
+        # Update
         update_table()
-        df = get_table()  # Recarrega após atualização
+
+        # Recarrega após atualização
+        df = get_table()
+
         # Recria as colunas de ano
         df['data_inicio_year'] = pd.DatetimeIndex(df['data_inicio']).year
         df['data_fim_year'] = pd.DatetimeIndex(df['data_fim']).year
 
     # Json
     mask = (df['data_inicio_year'] <= year) & (df['data_fim_year'] >= year)
-    return df.loc[mask].to_dict('records')[0]
+    results = df.loc[mask].to_dict('records')
 
+    if not results:
+        raise ValueError(
+            f'Ano {year} não encontrado nos dados disponíveis. '
+            f'Intervalo disponível: {df["data_inicio_year"].min()} a {df["data_fim_year"].max()}'
+        )
 
-if __name__ == '__main__':
-    # Com dia (string)
-    my_date_string = '2026-01-06'
-    dados = get_ufesp_from_date(date=my_date_string)
-    print(dados['valor'])
-
-    # Com dia (datetime)
-    my_date = datetime.strptime(my_date_string, '%Y-%m-%d')
-    dados = get_ufesp_from_date(date=my_date)
-    print(dados['valor'])
-
-    # Com Ano
-    my_year = 2026
-    dados = get_ufesp_from_year(my_year)
-    print(dados['valor'])
+    return results[0]
