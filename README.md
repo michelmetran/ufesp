@@ -1,10 +1,10 @@
 # Unidade Fiscal do Estado de São Paulo (UFESP)
 
 [![Repo](https://img.shields.io/badge/GitHub-repo-blue?logo=github&logoColor=f5f5f5)](https://github.com/gaemapiracicaba/sp_sefaz_ufesp)
-[![PyPI - Version](https://img.shields.io/pypi/v/ufesp?logo=pypi&label=PyPI&color=blue)](https://pypi.org/project/ufesp/)
-[![Read the Docs](https://img.shields.io/readthedocs/sp_sefaz_ufesp?logo=ReadTheDocs&label=Read%20The%20Docs)](https://sp_sefaz_ufesp.readthedocs.io/)
-[![TestPyPI - Version](https://img.shields.io/pypi/v/ufesp?server=test&label=TestPyPI&color=orange)](https://test.pypi.org/project/ufesp/)<br>
+[![Read the Docs](https://img.shields.io/readthedocs/sp_sefaz_ufesp?logo=ReadTheDocs&label=Read%20The%20Docs)](https://sp_sefaz_ufesp.readthedocs.io/)<br>
 [![Publish Python to PyPI](https://github.com/gaemapiracicaba/sp_sefaz_ufesp/actions/workflows/publish-to-pypi-uv.yml/badge.svg)](https://github.com/gaemapiracicaba/sp_sefaz_ufesp/actions/workflows/publish-to-pypi-uv.yml)
+[![PyPI](https://img.shields.io/pypi/v/ufesp?logo=pypi&label=PyPI&color=blue)](https://pypi.org/project/ufesp/)
+[![PyPI Test](https://img.shields.io/pypi/v/ufesp?logo=pypi&server=test&label=PyPI%20Test&color=orange)](https://test.pypi.org/project/ufesp/)
 
 A Unidade Fiscal do Estado de São Paulo (UFESP) é utilizada, dentre outras funções, para calcular as multas ambientais do estado de São Paulo. É definida pela Secretaria da Fazenda do Estado de São Paulo ([SEFAZ](https://portal.fazenda.sp.gov.br/)).
 
