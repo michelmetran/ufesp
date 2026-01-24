@@ -39,4 +39,4 @@ jobs:
 
       - name: Publish to PyPI Test
         if: github.ref != 'refs/heads/main'
-        run: uv publish -r testpypi -t ${{ secrets.PYPI_TEST_TOKEN }}
+        run: uv publish --index testpypi -t ${{ secrets.PYPI_TEST_TOKEN }}
