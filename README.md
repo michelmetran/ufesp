@@ -35,17 +35,6 @@ df_ufesp = ufesp.get_table()
 ufesp.get_ufesp(dia='2021-11-15')
 ```
 
-<br>
+A partir da versão 0.0.16, o pacote busca os dados mais recentes do site da SEFAZ-SP automaticamente.
 
 Para testar fiz um [Google Colab](https://colab.research.google.com/drive/1NwV9mGUlPOlYFcZ6-ieEXL4HVPShO928?usp=sharing)
-
-<br>
-
----
-
-### Última Atualização?
-
-O código foi desenvolvido em julho de 2022 e será necessário atualizar uma vez ao ano. Como não é atualizado com frequência, faz-se necessário fazer essa atualização manualmente, por meio do _script_ _get_data.ipynb_.
-
-
-> Atualizado em 16.11.2022
