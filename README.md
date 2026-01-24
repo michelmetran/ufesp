@@ -1,7 +1,8 @@
 # Unidade Fiscal do Estado de São Paulo (UFESP)
 
 [![Repo](https://img.shields.io/badge/GitHub-repo-blue?logo=github&logoColor=f5f5f5)](https://github.com/gaemapiracicaba/sp_sefaz_ufesp)
-[![PyPI - Version](https://img.shields.io/pypi/v/ufesp?logo=pypi&label=PyPI&color=blue)](https://pypi.org/project/ufesp/)<br>
+[![PyPI - Version](https://img.shields.io/pypi/v/ufesp?logo=pypi&label=PyPI&color=blue)](https://pypi.org/project/ufesp/)
+[![TestPyPI - Version](https://img.shields.io/pypi/v/ufesp?server=test&label=TestPyPI&color=orange)](https://test.pypi.org/project/ufesp/)<br>
 [![Publish Python to PyPI](https://github.com/gaemapiracicaba/sp_sefaz_ufesp/actions/workflows/publish-to-pypi-uv.yml/badge.svg)](https://github.com/gaemapiracicaba/sp_sefaz_ufesp/actions/workflows/publish-to-pypi-uv.yml)
 
 A Unidade Fiscal do Estado de São Paulo (UFESP) é utilizada, dentre outras funções, para calcular as multas ambientais do estado de São Paulo. É definida pela Secretaria da Fazenda do Estado de São Paulo ([SEFAZ](https://portal.fazenda.sp.gov.br/)).
