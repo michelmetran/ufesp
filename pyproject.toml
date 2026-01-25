@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ufesp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Série Temporal da Unidade Fiscal do Estado de São Paulo e métodos para recuperar informações da UFESP"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -16,7 +16,7 @@ authors = [{ name = "Michel Metran", email = "michelmetran@gmail.com" }]
 # Additional metadata
 #long-description = "Série Temporal da Unidade Fiscal do Estado de São Paulo e métodos para recuperar informações da UFESP"
 #long-description-content-type = "text/markdown"
-#url = "https://github.com/gaemapiracicaba/sp_sefaz_ufesp"
+#url = "https://github.com/michelmetran/ufesp"
 keywords = [
     'python',
     'ufesp',
