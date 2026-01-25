@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ufesp"
-version = "0.1.2"
+version = "0.1.1"
 description = "Série Temporal da Unidade Fiscal do Estado de São Paulo e métodos para recuperar informações da UFESP"
 readme = "README.md"
 requires-python = ">=3.11"

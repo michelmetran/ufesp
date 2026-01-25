@@ -24,7 +24,7 @@ source .venv/bin/activate
 
 <br>
 
-A **documentação** é feita com o [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/), com deploy no [Read The Docs](https://about.readthedocs.com/).
+A **documentação** é feita com o [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/), com _deploy_ no [Read The Docs](https://about.readthedocs.com/).
 
 Para instanciar a documentação, basta dar um
 
