@@ -12,10 +12,22 @@ uv sync --group docs --group dev
 
 <br>
 
+Uma vez com ambiente `.venv` criado, basta acessa-lo.
+
+```shell
+# Windows
+.venv\Scripts\activate
+
+# Linux
+source .venv/bin/activate
+```
+
+<br>
+
 A **documentação** é feita com o [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/), com deploy no [Read The Docs](https://about.readthedocs.com/).
 
 Para instanciar a documentação, basta dar um
 
 ```shell
-mkdcos serve
+mkdocs serve
 ```
