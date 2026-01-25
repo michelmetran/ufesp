@@ -33,7 +33,7 @@ O repositório [ufesp](https://github.com/michelmetran/ufesp) objetivou disponib
 
 Para testar fiz um [Google Colab](https://colab.research.google.com/drive/1NwV9mGUlPOlYFcZ6-ieEXL4HVPShO928?usp=sharing).
 
-Toda a documentação encontra-se em [ufesp.readthedocs.io/](https://ufesp.readthedocs.io/)
+Toda a documentação encontra-se em [ufesp.readthedocs.io](https://ufesp.readthedocs.io/).
 
 ```python
 import ufesp

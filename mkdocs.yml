@@ -18,6 +18,7 @@ nav:
   - Como Usar?: scripts/como-usar.ipynb
   - Outras Formas de Uso: pages/outros-usos.md
   - <i>Extract, Transform and Load</i>: scripts/etl.ipynb
+  - Estrutura do Projeto: pages/estrutura-projeto.md
 
 theme:
   # Breadcrumbs
